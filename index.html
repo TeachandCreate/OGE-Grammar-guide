@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚨 ОГЭ Грамматика — Чек-лист лайфхаков</title>
+<style>
+@import url('https://cdn.fontsource.com/fontsource/nunito/400.css');
+@import url('https://cdn.fontsource.com/fontsource/nunito/600.css');
+@import url('https://cdn.fontsource.com/fontsource/nunito/700.css');
+@import url('https://cdn.fontsource.com/fontsource/nunito/800.css');
+@import url('https://cdn.fontsource.com/fontsource/nunito/900.css');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pink: #FF6B9D;
+  --purple: #C44DFF;
+  --blue: #4DA6FF;
+  --green: #4DFF88;
+  --orange: #FF8C42;
+  --yellow: #FFD93D;
+  --red: #FF4D6A;
+  --dark: #2D1B69;
+  --light: #F8F4FF;
+  --card-bg: rgba(255,255,255,0.92);
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+.particles {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.particle {
+  position: absolute; border-radius: 50%; opacity: 0.15;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+.hero {
+  position: relative; z-index: 1;
+  text-align: center; padding: 40px 20px 30px;
+  background: linear-gradient(180deg, rgba(45,27,105,0.3) 0%, transparent 100%);
+}
+.hero-badge {
+  display: inline-block; background: var(--red); color: white;
+  padding: 8px 24px; border-radius: 50px; font-weight: 800;
+  font-size: 1.1rem; margin-bottom: 16px;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 4px 20px rgba(255,77,106,0.4);
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900;
+  color: white; text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+  line-height: 1.2; margin-bottom: 12px;
+}
+.hero h1 span { color: var(--yellow); }
+.hero-sub {
+  font-size: clamp(1rem, 2.5vw, 1.4rem); color: rgba(255,255,255,0.85);
+  font-weight: 600; max-width: 700px; margin: 0 auto;
+}
+
+.score-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(45,27,105,0.95); backdrop-filter: blur(20px);
+  padding: 12px 24px; display: flex; align-items: center;
+  justify-content: center; gap: 24px; flex-wrap: wrap;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+}
+.score-item {
+  display: flex; align-items: center; gap: 8px;
+  color: white; font-weight: 700; font-size: 1.1rem;
+}
+.score-num {
+  background: var(--yellow); color: var(--dark);
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.2rem;
+  box-shadow: 0 2px 10px rgba(255,217,61,0.4);
+}
+.progress-track {
+  width: 200px; height: 12px; background: rgba(255,255,255,0.2);
+  border-radius: 10px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--green), var(--blue));
+  border-radius: 10px; transition: width 0.5s ease; width: 0%;
+}
+
+.nav-tabs {
+  position: relative; z-index: 1;
+  display: flex; justify-content: center; gap: 12px;
+  padding: 20px; flex-wrap: wrap;
+}
+.nav-tab {
+  padding: 12px 28px; border-radius: 50px; border: none;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 1rem; cursor: pointer; transition: all 0.3s;
+  color: white; background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+}
+.nav-tab:hover, .nav-tab.active {
+  background: white; color: var(--dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.section { display: none; position: relative; z-index: 1; padding: 20px; max-width: 1400px; margin: 0 auto; }
+.section.active { display: block; }
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 28px; padding: 20px 0;
+}
+.tip-card {
+  background: var(--card-bg);
+  border-radius: 28px; overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer; position: relative;
+}
+.tip-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.tip-card.expanded .tip-body { max-height: 3000px; }
+.tip-card.expanded .tip-arrow { transform: rotate(180deg); }
+
+.tip-header {
+  padding: 20px 24px; display: flex; align-items: center;
+  gap: 16px; position: relative;
+}
+.tip-number {
+  width: 56px; height: 56px; border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 900; color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.tip-title-area { flex: 1; }
+.tip-title {
+  font-size: 1.15rem; font-weight: 800; line-height: 1.3;
+}
+.tip-subtitle {
+  font-size: 0.85rem; font-weight: 600; color: #888; margin-top: 2px;
+}
+.tip-arrow {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(0,0,0,0.06); display: flex;
+  align-items: center; justify-content: center;
+  transition: transform 0.3s; flex-shrink: 0;
+}
+.tip-arrow svg { width: 20px; height: 20px; }
+
+.tip-image {
+  width: 100%; height: auto; display: block;
+  max-height: 500px; object-fit: contain;
+  background: rgba(255,255,255,0.3);
+}
+
+.tip-body {
+  max-height: 0; overflow: hidden; transition: max-height 0.5s ease;
+  padding: 0 24px 24px;
+}
+.tip-rule {
+  background: linear-gradient(135deg, #f0e6ff, #e6f0ff);
+  border-radius: 16px; padding: 20px; margin-bottom: 16px;
+  border-left: 5px solid var(--purple);
+}
+.tip-rule h4 {
+  font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;
+  color: var(--purple);
+}
+.tip-rule p {
+  font-size: 1.05rem; line-height: 1.7; font-weight: 600;
+}
+.tip-rule .highlight {
+  background: var(--yellow); padding: 2px 8px; border-radius: 6px;
+  font-weight: 800;
+}
+.tip-rule .danger {
+  background: var(--red); color: white; padding: 2px 8px;
+  border-radius: 6px; font-weight: 800;
+}
+.tip-examples {
+  background: #f8f4ff; border-radius: 16px; padding: 20px;
+}
+.tip-examples h4 {
+  font-size: 1rem; font-weight: 800; margin-bottom: 12px;
+  color: var(--dark);
+}
+.example-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0; border-bottom: 1px dashed rgba(0,0,0,0.1);
+  font-size: 1.05rem; font-weight: 600;
+}
+.example-item:last-child { border: none; }
+.example-wrong { color: var(--red); text-decoration: line-through; }
+.example-right { color: #2D8B4E; font-weight: 800; }
+.example-arrow { color: var(--blue); font-weight: 800; }
+
+.tip-mini-quiz {
+  margin-top: 16px; background: linear-gradient(135deg, #fff9e6, #fff0f5);
+  border-radius: 16px; padding: 20px;
+  border: 2px dashed var(--orange);
+}
+.tip-mini-quiz h4 {
+  font-size: 1rem; font-weight: 800; margin-bottom: 12px;
+  color: var(--orange);
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  padding: 12px 16px; border-radius: 12px; border: 2px solid rgba(0,0,0,0.1);
+  background: white; font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  transition: all 0.3s; text-align: left;
+}
+.quiz-opt:hover { border-color: var(--blue); background: #f0f7ff; }
+.quiz-opt.correct { border-color: var(--green); background: #e6ffe6; color: #2D8B4E; }
+.quiz-opt.wrong { border-color: var(--red); background: #ffe6e6; color: var(--red); }
+.quiz-opt:disabled { cursor: default; opacity: 0.7; }
+
+.quiz-container {
+  max-width: 900px; margin: 0 auto; padding: 20px 0;
+}
+.quiz-question-card {
+  background: var(--card-bg); border-radius: 28px;
+  padding: 40px; box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  margin-bottom: 24px;
+}
+.quiz-q-number {
+  display: inline-block; background: var(--purple); color: white;
+  padding: 6px 18px; border-radius: 50px; font-weight: 800;
+  font-size: 0.95rem; margin-bottom: 16px;
+}
+.quiz-q-text {
+  font-size: 1.4rem; font-weight: 700; line-height: 1.6;
+  margin-bottom: 8px;
+}
+.quiz-q-context {
+  font-size: 1.1rem; color: #666; font-weight: 600;
+  margin-bottom: 24px; font-style: italic;
+}
+.quiz-choices { display: flex; flex-direction: column; gap: 12px; }
+.quiz-choice {
+  padding: 18px 24px; border-radius: 16px;
+  border: 3px solid rgba(0,0,0,0.08); background: white;
+  font-family: 'Nunito', sans-serif; font-size: 1.2rem;
+  font-weight: 700; cursor: pointer; transition: all 0.3s;
+  display: flex; align-items: center; gap: 16px;
+}
+.quiz-choice:hover { border-color: var(--blue); transform: translateX(8px); }
+.choice-letter {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: #f0e6ff; display: flex; align-items: center;
+  justify-content: center; font-weight: 900; color: var(--purple);
+  flex-shrink: 0;
+}
+.quiz-choice.correct { border-color: var(--green); background: #e6ffe6; }
+.quiz-choice.correct .choice-letter { background: var(--green); color: white; }
+.quiz-choice.wrong { border-color: var(--red); background: #ffe6e6; }
+.quiz-choice.wrong .choice-letter { background: var(--red); color: white; }
+.quiz-choice:disabled { cursor: default; }
+
+.quiz-explanation {
+  margin-top: 16px; padding: 16px 20px; border-radius: 12px;
+  font-size: 1.05rem; font-weight: 600; line-height: 1.6;
+  display: none;
+}
+.quiz-explanation.show { display: block; }
+.quiz-explanation.exp-correct { background: #e6ffe6; border-left: 4px solid var(--green); }
+.quiz-explanation.exp-wrong { background: #ffe6e6; border-left: 4px solid var(--red); }
+
+.quiz-nav {
+  display: flex; justify-content: center; gap: 16px;
+  margin-top: 24px;
+}
+.quiz-nav-btn {
+  padding: 14px 36px; border-radius: 50px; border: none;
+  font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: 1.1rem; cursor: pointer; transition: all 0.3s;
+  color: white;
+}
+.quiz-nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+.btn-next { background: linear-gradient(135deg, var(--purple), var(--blue)); }
+.btn-restart { background: linear-gradient(135deg, var(--orange), var(--red)); }
+
+.quiz-result {
+  text-align: center; padding: 40px;
+  background: var(--card-bg); border-radius: 28px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+.result-emoji { font-size: 5rem; margin-bottom: 16px; }
+.result-title { font-size: 2rem; font-weight: 900; margin-bottom: 8px; }
+.result-score { font-size: 3rem; font-weight: 900; color: var(--purple); }
+.result-msg { font-size: 1.2rem; font-weight: 600; color: #666; margin-top: 12px; }
+
+.match-container {
+  max-width: 1000px; margin: 0 auto; padding: 20px 0;
+}
+.match-instruction {
+  text-align: center; font-size: 1.3rem; font-weight: 700;
+  color: white; margin-bottom: 24px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+.match-area {
+  display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+}
+.match-column {
+  display: flex; flex-direction: column; gap: 16px; min-width: 300px;
+}
+.match-label {
+  text-align: center; font-size: 1.1rem; font-weight: 800;
+  color: rgba(255,255,255,0.9); margin-bottom: 4px;
+}
+.match-item {
+  padding: 18px 24px; border-radius: 16px;
+  background: white; font-size: 1.2rem; font-weight: 700;
+  text-align: center; cursor: pointer; transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  user-select: none; min-height: 60px;
+  display: flex; align-items: center; justify-content: center;
+}
+.match-item:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.match-item.selected { border: 3px solid var(--purple); background: #f0e6ff; transform: scale(1.05); }
+.match-item.matched { border: 3px solid var(--green); background: #e6ffe6; cursor: default; opacity: 0.8; }
+.match-item.wrong-flash { animation: shake 0.5s; border-color: var(--red); background: #ffe6e6; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.match-score-area {
+  text-align: center; margin-top: 24px; color: white;
+}
+
+.fill-container {
+  max-width: 900px; margin: 0 auto; padding: 20px 0;
+}
+.fill-card {
+  background: var(--card-bg); border-radius: 28px;
+  padding: 40px; box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  margin-bottom: 24px;
+}
+.fill-sentence {
+  font-size: 1.5rem; font-weight: 700; line-height: 2;
+  margin-bottom: 20px;
+}
+.fill-input {
+  font-family: 'Nunito', sans-serif; font-size: 1.3rem;
+  font-weight: 700; border: 3px solid #ddd; border-radius: 12px;
+  padding: 10px 16px; width: 160px; text-align: center;
+  outline: none; transition: all 0.3s;
+}
+.fill-input:focus { border-color: var(--purple); box-shadow: 0 0 0 4px rgba(196,77,255,0.15); }
+.fill-hint {
+  font-size: 1rem; color: #888; font-weight: 600; margin-top: 8px;
+}
+.fill-check-btn {
+  margin-top: 16px; padding: 12px 32px; border-radius: 50px;
+  border: none; background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: white; font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem; font-weight: 800; cursor: pointer;
+  transition: all 0.3s;
+}
+.fill-check-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+
+.confetti-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; width: 12px; height: 12px;
+  top: -20px; animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .tips-grid { grid-template-columns: 1fr; }
+  .match-area { flex-direction: column; align-items: center; }
+  .match-column { min-width: auto; width: 100%; max-width: 400px; }
+  .quiz-question-card { padding: 24px; }
+  .hero h1 { font-size: 2rem; }
+  .score-bar { gap: 12px; }
+}
+
+.fade-in { animation: fadeIn 0.6s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tip-card { animation: fadeIn 0.5s ease forwards; opacity: 0; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.5); }
+
+.timer-display {
+  font-size: 1.5rem; font-weight: 900; color: var(--yellow);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.achievement-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--yellow), var(--orange));
+  color: var(--dark); padding: 8px 20px; border-radius: 50px;
+  font-weight: 800; font-size: 0.95rem;
+  animation: badgePop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(255,140,66,0.3);
+}
+@keyframes badgePop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="hero">
+  <div class="hero-badge">🚨 ОГЭ 2026</div>
+  <h1>Грамматика — <span>14 Супер-лайфхаков</span></h1>
+  <p class="hero-sub">Интерактивный чек-лист для подготовки к ОГЭ. Изучай, практикуй, побеждай!</p>
+</div>
+
+<div class="score-bar">
+  <div class="score-item">
+    <div class="score-num" id="totalScore">0</div>
+    <span>Очки</span>
+  </div>
+  <div class="score-item">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  <div class="score-item">
+    <span>🏆</span>
+    <span id="levelText">Новичок</span>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showSection('tips', this)">📚 Лайфхаки</button>
+  <button class="nav-tab" onclick="showSection('quiz', this)">🎯 Тест</button>
+  <button class="nav-tab" onclick="showSection('matching', this)">🧩 Соедини пары</button>
+  <button class="nav-tab" onclick="showSection('fillblank', this)">✍️ Вставь слово</button>
+  <button class="nav-tab" onclick="showSection('speed', this)">⚡ Спидран</button>
+</div>
+
+<div class="section active" id="sec-tips">
+  <div class="tips-grid" id="tipsGrid"></div>
+</div>
+
+<div class="section" id="sec-quiz">
+  <div class="quiz-container" id="quizContainer"></div>
+</div>
+
+<div class="section" id="sec-matching">
+  <div class="match-container" id="matchContainer"></div>
+</div>
+
+<div class="section" id="sec-fillblank">
+  <div class="fill-container" id="fillContainer"></div>
+</div>
+
+<div class="section" id="sec-speed">
+  <div class="quiz-container" id="speedContainer"></div>
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+const tipsData = [
+  {
+    id: 1, num: "⚡", title: "ДЕТЕКТОР «THAN»: Сравнительная степень на автопилоте",
+    subtitle: "Видишь THAN → включай -er / more",
+    color: "#4DA6FF", gradient: "linear-gradient(135deg, #4DA6FF, #6BC5FF)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1de0aeb53-dd1d-484c-97de-6033c607ecaa.png",
+    rule: "Увидел слово <span class='highlight'>than</span> после пропуска с прилагательным? Отключай мозг и смело делай <b>сравнительную степень</b>: добавляй <span class='highlight'>-er</span> или <span class='highlight'>more</span> (faster, more beautiful).",
+    examples: [
+      { wrong: "Tom is (tall) than Mike", right: "Tom is taller than Mike" },
+      { wrong: "This book is (interesting) than that one", right: "This book is more interesting than that one" },
+      { wrong: "She is (good) than him", right: "She is better than him" }
+    ],
+    miniQuiz: { q: "She is ___ (smart) than her brother.", opts: ["smarter", "smartest", "more smart", "most smart"], correct: 0 }
+  },
+  {
+    id: 2, num: "🏆", title: "ТРОН «THE»: Превосходная степень без ошибок",
+    subtitle: "THE + пропуск = -est / most",
+    color: "#C44DFF", gradient: "linear-gradient(135deg, #C44DFF, #D87FFF)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1e1052145-6b2b-44ae-9e30-0a20ddd46d01.png",
+    rule: "Если перед пропуском стоит <span class='highlight'>the</span> (или <span class='highlight'>one of the</span>) — это 100% <b>превосходная степень</b>! Добавляй <span class='highlight'>-est</span> или <span class='highlight'>most</span>.<br><br>💀 <span class='danger'>Смертельная зона:</span> Исключения: good ➔ best, bad ➔ worst, many/much ➔ most, far ➔ farthest/furthest.",
+    examples: [
+      { wrong: "It is (big) building in the city", right: "It is the biggest building in the city" },
+      { wrong: "She is one of the (popular) singers", right: "She is one of the most popular singers" },
+      { wrong: "This is the (bad) movie ever", right: "This is the worst movie ever" }
+    ],
+    miniQuiz: { q: "It was the ___ (good) day of my life.", opts: ["goodest", "better", "best", "most good"], correct: 2 }
+  },
+  {
+    id: 3, num: "😴", title: "ЛЕНТЯИ-ПРЕДМЕТЫ: Пассивный залог за 3 секунды",
+    subtitle: "Неодушевлённый = не действует сам → WAS/WERE + V3",
+    color: "#FF8C42", gradient: "linear-gradient(135deg, #FF8C42, #FFB366)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/109f1edda-0d8e-4494-bbc4-1e6ae2526c62.png",
+    rule: "Смотри, КТО/ЧТО стоит перед пропуском. Здание, книга, музей, письмо, песня? Они не могут строить, писать или петь сами! Неодушевлённый предмет = <b>Пассивный залог</b> (was built, is written).<br><br>🔎 <span class='highlight'>Супер-маркер:</span> Предлог <b>by</b> (кем-то) после пропуска.",
+    examples: [
+      { wrong: "The house (build) in 1990", right: "The house was built in 1990" },
+      { wrong: "The book (write) by Pushkin", right: "The book was written by Pushkin" },
+      { wrong: "English (speak) in many countries", right: "English is spoken in many countries" }
+    ],
+    miniQuiz: { q: "The letter ___ (send) yesterday.", opts: ["was sent", "was send", "is sent", "sent"], correct: 0 }
+  },
+  {
+    id: 4, num: "🔴", title: "КРАСНАЯ КНОПКА «SINCE»: Present Perfect на автомате",
+    subtitle: "SINCE / FOR / SO FAR / LATELY → have/has + V3",
+    color: "#FF4D6A", gradient: "linear-gradient(135deg, #FF4D6A, #FF7A93)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1b6280de4-2250-4cd9-a17f-40ffc516df1a.png",
+    rule: "Увидел <span class='highlight'>since</span>, <span class='highlight'>ever since</span>, <span class='highlight'>so far</span>, <span class='highlight'>for</span> (много лет), <span class='highlight'>lately</span>? Это красная кнопка для <b>Present Perfect</b>: <span class='highlight'>have/has + V3</span>.",
+    examples: [
+      { wrong: "I (know) him since 2010", right: "I have known him since 2010" },
+      { wrong: "She (live) here for 5 years", right: "She has lived here for 5 years" },
+      { wrong: "We (not see) each other since Monday", right: "We haven't seen each other since Monday" }
+    ],
+    miniQuiz: { q: "I ___ (not eat) anything since breakfast.", opts: ["didn't eat", "haven't eaten", "don't eat", "wasn't eating"], correct: 1 }
+  },
+  {
+    id: 5, num: "🦕", title: "МАШИНА ВРЕМЕНИ «AGO»: Past Simple в прошлом",
+    subtitle: "AGO / LAST... / IN 1999 → V2 / -ed",
+    color: "#FFD93D", gradient: "linear-gradient(135deg, #FFD93D, #FFE666)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1d238b5f4-390f-43ab-8e93-1738e9678554.png",
+    rule: "Увидел <span class='highlight'>ago</span>, <span class='highlight'>last week</span>, <span class='highlight'>in 1999</span>? Это <b>Past Simple</b>: <span class='highlight'>V2 / -ed</span>. Никаких have/has! Действие осталось в прошлом.",
+    examples: [
+      { wrong: "I (go) to Moscow two days ago", right: "I went to Moscow two days ago" },
+      { wrong: "She (buy) a new car last year", right: "She bought a new car last year" },
+      { wrong: "They (visit) Paris in 2015", right: "They visited Paris in 2015" }
+    ],
+    miniQuiz: { q: "My grandfather ___ (come) to this city 50 years ago.", opts: ["has come", "came", "comes", "was coming"], correct: 1 }
+  },
+  {
+    id: 6, num: "🎉", title: "КЛУБ «-ING»: Герундий без мозгов",
+    subtitle: "ENJOY / STOP / FINISH / START / предлог → -ING",
+    color: "#4DFF88", gradient: "linear-gradient(135deg, #4DFF88, #7AFFAA)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1a0576e96-d0b2-4b62-afd7-71eb7c52817f.png",
+    rule: "Перед пропуском стоят <span class='highlight'>enjoy</span>, <span class='highlight'>stop</span>, <span class='highlight'>finish</span>, <span class='highlight'>start/begin</span>? Лепи <b>-ing</b>! (enjoy reading, stop talking).<br><br>🔎 <span class='highlight'>Взлом системы:</span> Если перед глаголом стоит <b>ЛЮБОЙ предлог</b> (about, in, on, for, without) — тоже ставь <b>-ing</b> (without looking).",
+    examples: [
+      { wrong: "I enjoy (read) books", right: "I enjoy reading books" },
+      { wrong: "She stopped (talk) and listened", right: "She stopped talking and listened" },
+      { wrong: "He left without (say) goodbye", right: "He left without saying goodbye" }
+    ],
+    miniQuiz: { q: "They are interested in ___ (learn) English.", opts: ["learn", "to learn", "learning", "learned"], correct: 2 }
+  },
+  {
+    id: 7, num: "🚫", title: "СТОП-ЗНАК «IF/WHEN»: WILL под запретом!",
+    subtitle: "IF / WHEN / AS SOON AS → Present Simple, НЕ will!",
+    color: "#FF6B9D", gradient: "linear-gradient(135deg, #FF6B9D, #FF8FBF)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1800cb770-90b4-40b9-b912-ac2d8d3116c4.png",
+    rule: "После <span class='highlight'>if</span>, <span class='highlight'>when</span>, <span class='highlight'>as soon as</span>, <span class='highlight'>before</span> ставить <b>will КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО</b>! Только <b>Present Simple</b> (If I go...).",
+    examples: [
+      { wrong: "If I will go to the party, I will call you", right: "If I go to the party, I will call you" },
+      { wrong: "When she will arrive, we will start", right: "When she arrives, we will start" },
+      { wrong: "As soon as he will finish, he will leave", right: "As soon as he finishes, he will leave" }
+    ],
+    miniQuiz: { q: "When I ___ (finish) my homework, I will go out.", opts: ["will finish", "finish", "finished", "finishing"], correct: 1 }
+  },
+  {
+    id: 8, num: "✨", title: "МАГИЯ ПРЕДЛОГОВ: Местоимения-хамелеоны",
+    subtitle: "После предлога: WE→US, HE→HIM, SHE→HER",
+    color: "#6BC5FF", gradient: "linear-gradient(135deg, #6BC5FF, #93D8FF)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1802aca89-c0f9-4bc1-9ece-dd7059ee1811.png",
+    rule: "Никогда не пиши <span class='danger'>for we</span> или <span class='danger'>about he</span>! После предлогов местоимения переходят в <b>объектный падеж</b>: for US, about HIM, to THEM.<br><br>💀 <span class='danger'>Смертельная зона 2:</span> Не путай <b>its</b> (его/её) и <b>it's</b> (it is). В бланке ответов апострофам не место!",
+    examples: [
+      { wrong: "The teacher gave the book for I", right: "The teacher gave the book to me" },
+      { wrong: "This is her cat. Its name is Fluffy.", right: "This is her cat. Its name is Fluffy. ✓" },
+      { wrong: "Between you and I", right: "Between you and me" }
+    ],
+    miniQuiz: { q: "The present is from ___ (she).", opts: ["she", "her", "hers", "herself"], correct: 1 }
+  },
+  {
+    id: 9, num: "🧬", title: "ЛАБОРАТОРИЯ МУТАНТОВ: Неправильные существительные",
+    subtitle: "child→children, woman→women, mouse→mice",
+    color: "#D87FFF", gradient: "linear-gradient(135deg, #D87FFF, #E6AAFF)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1a4d88689-ebe3-4864-ad8b-33411c1287cd.png",
+    rule: "Попалось существительное? Проверь, не <b>мутант</b> ли оно!<br><br>child ➔ <span class='highlight'>children</span><br>woman ➔ <span class='highlight'>women</span> (a ➔ e!)<br>man ➔ <span class='highlight'>men</span><br>foot ➔ <span class='highlight'>feet</span>, tooth ➔ <span class='highlight'>teeth</span>, mouse ➔ <span class='highlight'>mice</span><br><br>Слова на <b>-f/-fe</b> ➔ <b>-ves</b>: wife ➔ wives, leaf ➔ leaves, life ➔ lives.",
+    examples: [
+      { wrong: "There are many child in the park", right: "There are many children in the park" },
+      { wrong: "The dentist pulled out three tooth", right: "The dentist pulled out three teeth" },
+      { wrong: "The cat caught two mouse", right: "The cat caught two mice" }
+    ],
+    miniQuiz: { q: "How many ___ (woman) are in the room?", opts: ["womans", "women", "woman", "womens"], correct: 1 }
+  },
+  {
+    id: 10, num: "🥇", title: "ПЬЕДЕСТАЛ ПОЧЁТА: Порядковые числительные",
+    subtitle: "ONE→first, TWO→second, THREE→third",
+    color: "#FFD93D", gradient: "linear-gradient(135deg, #FFD93D, #FFE666)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/134f560de-0359-4443-b321-ab46a1ac38d4.png",
+    rule: "Увидел в скобках <span class='highlight'>ONE</span>, <span class='highlight'>TWO</span>, <span class='highlight'>THREE</span>, а перед ними артикль <b>the</b>? Это <b>порядковые числительные</b>!<br><br>ONE ➔ <span class='highlight'>first</span>, TWO ➔ <span class='highlight'>second</span>, THREE ➔ <span class='highlight'>third</span><br><br>⚠ Осторожно: five ➔ <span class='highlight'>fifth</span>, twelve ➔ <span class='highlight'>twelfth</span>, twenty ➔ <span class='highlight'>twentieth</span>.",
+    examples: [
+      { wrong: "She was the (one) to arrive", right: "She was the first to arrive" },
+      { wrong: "This is the (five) time I've been here", right: "This is the fifth time I've been here" },
+      { wrong: "He lives on the (twenty) floor", right: "He lives on the twentieth floor" }
+    ],
+    miniQuiz: { q: "My birthday is on the ___ (twelve) of March.", opts: ["twelveth", "twelfth", "twelth", "twelf"], correct: 1 }
+  },
+  {
+    id: 11, num: "📸", title: "ФОТОАППАРАТ «ПРЯМО СЕЙЧАС»: Present Continuous",
+    subtitle: "NOW / LOOK! / LISTEN! / at the moment → am/is/are + V-ing",
+    color: "#00D2FF", gradient: "linear-gradient(135deg, #00D2FF, #3AEFFF)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/1a8985672-dc6f-4d34-badd-e3c43d29ce80.png",
+    rule: "Увидел <span class='highlight'>now</span>, <span class='highlight'>at the moment</span>, <span class='highlight'>right now</span>, <span class='highlight'>Look!</span>, <span class='highlight'>Listen!</span>? Это детектор действия <b>прямо сейчас</b>! Формула: <span class='highlight'>am/is/are + V-ing</span>.<br><br>🔎 <span class='highlight'>Ловушка:</span> Если действие <b>регулярное</b> (every day, usually, always) — это Present Simple, а НЕ Continuous!<br><br>💀 <span class='danger'>Смертельная зона:</span> Глаголы состояний (love, hate, know, understand, believe, want, need) <b>НЕ используются</b> в Continuous!",
+    examples: [
+      { wrong: "Look! She (dance)", right: "Look! She is dancing" },
+      { wrong: "Listen! The baby (cry)", right: "Listen! The baby is crying" },
+      { wrong: "I am knowing the answer", right: "I know the answer" }
+    ],
+    miniQuiz: { q: "Be quiet! The baby ___ (sleep) right now.", opts: ["sleeps", "is sleeping", "sleep", "slept"], correct: 1 }
+  },
+  {
+    id: 12, num: "🌟", title: "МАШИНА ЖЕЛАНИЙ «I WISH»: Нереальные мечты",
+    subtitle: "I wish + Past Simple (сдвиг времени назад!)",
+    color: "#E040FB", gradient: "linear-gradient(135deg, #E040FB, #EA80FC)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/14be5c22a-2764-424f-868a-a54cf47fbda0.png",
+    rule: "<span class='highlight'>I wish</span> = «жаль, что не…». Это выражение сожаления о чём-то <b>нереальном</b> в настоящем. Правило: <span class='highlight'>I wish + Past Simple</span>.<br><br>После I wish время <b>сдвигается на шаг назад</b>: хочу в настоящем ➔ используем прошедшее время!<br><br>💀 <span class='danger'>Смертельная зона:</span> Глагол <b>to be</b> в I Wish обычно принимает форму <span class='danger'>WERE</span> для всех лиц (I wish I WERE, I wish he WERE).",
+    examples: [
+      { wrong: "I wish I am rich", right: "I wish I were rich" },
+      { wrong: "I wish she has more time", right: "I wish she had more time" },
+      { wrong: "I wish I can fly", right: "I wish I could fly" }
+    ],
+    miniQuiz: { q: "I wish I ___ (know) the answer.", opts: ["know", "knew", "known", "knowing"], correct: 1 }
+  },
+  {
+    id: 13, num: "🔮", title: "ХРУСТАЛЬНЫЙ ШАР БУДУЩЕГО: Future Simple",
+    subtitle: "TOMORROW / NEXT... / SOON / I think → will + V1",
+    color: "#FF6F00", gradient: "linear-gradient(135deg, #FF6F00, #FFA000)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/111896d50-adcc-41c0-a436-9c7607ce662f.png",
+    rule: "Маркеры будущего: <span class='highlight'>tomorrow</span>, <span class='highlight'>next week/month/year</span>, <span class='highlight'>in 2030</span>, <span class='highlight'>soon</span>. Формула: <span class='highlight'>will + V1</span> (базовая форма глагола).<br><br>🔎 <span class='highlight'>Спонтанные решения:</span> I think, I hope, I promise, probably, maybe + will.<br><br>💀 <span class='danger'>Смертельная зона:</span> После <b>if/when/as soon as</b> в условных предложениях <b>НЕ ставь will</b>!",
+    examples: [
+      { wrong: "I (go) to the cinema tomorrow", right: "I will go to the cinema tomorrow" },
+      { wrong: "She (be) 16 next month", right: "She will be 16 next month" },
+      { wrong: "I think it rains tomorrow", right: "I think it will rain tomorrow" }
+    ],
+    miniQuiz: { q: "I promise I ___ (help) you with your homework.", opts: ["help", "will help", "am helping", "helped"], correct: 1 }
+  },
+  {
+    id: 14, num: "⏰", title: "МАШИНА ВРЕМЕНИ В ПРОШЛОМ: Past Continuous",
+    subtitle: "At 8 PM yesterday / while / when → was/were + V-ing",
+    color: "#9C27B0", gradient: "linear-gradient(135deg, #9C27B0, #CE93D8)",
+    img: "https://image.qwenlm.ai/public_source/387dc515-ae18-48cf-8dcd-a81c8b79e225/152e70198-4308-44d8-bbe7-4bf68732ed85.png",
+    rule: "Увидел <span class='highlight'>at 8 PM yesterday</span>, <span class='highlight'>at that moment</span>, <span class='highlight'>while</span>, <span class='highlight'>when</span> (с Past Simple)? Это <b>Past Continuous</b>! Формула: <span class='highlight'>was/were + V-ing</span>.<br><br>🔎 <span class='highlight'>Классическая связка:</span> Past Continuous + <span class='highlight'>when</span> + Past Simple. Длительное действие в прошлом прерывается коротким.<br><br>💀 <span class='danger'>Смертельная зона:</span> Не путай <b>when</b> (когда произошло короткое действие) и <b>while</b> (пока происходило длинное действие). While идёт с Continuous!",
+    examples: [
+      { wrong: "I (read) a book at 8 PM yesterday", right: "I was reading a book at 8 PM yesterday" },
+      { wrong: "She (cook) when I came home", right: "She was cooking when I came home" },
+      { wrong: "While they were playing, it started to rain", right: "While they were playing, it started to rain ✓" }
+    ],
+    miniQuiz: { q: "I ___ (walk) home when it started to rain.", opts: ["walked", "was walking", "am walking", "have walked"], correct: 1 }
+  }
+];
+
+const quizData = [
+  { q: "Tom is ___ (tall) than his brother.", context: "⚡ Подсказка: ищем слово «чем» в английском", opts: ["taller", "tallest", "more tall", "most tall"], correct: 0, tip: "Слово THAN = сравнительная степень (-er или more)", tipId: 1 },
+  { q: "Mount Everest is the ___ (high) mountain in the world.", context: "🏆 Подсказка: the + пропуск = ?", opts: ["higher", "highest", "most high", "more high"], correct: 1, tip: "THE перед пропуском = превосходная степень (-est или most)", tipId: 2 },
+  { q: "The Eiffel Tower ___ (build) in 1889.", context: "😴 Подсказка: башня не может строить сама себя", opts: ["built", "was built", "is build", "was building"], correct: 1, tip: "Неодушевлённый предмет + год = пассивный залог (was/were + V3)", tipId: 3 },
+  { q: "I ___ (not see) her since last Friday.", context: "🔴 Подсказка: кодовое слово since", opts: ["didn't see", "haven't seen", "don't see", "wasn't seeing"], correct: 1, tip: "SINCE = Present Perfect (have/has + V3)", tipId: 4 },
+  { q: "She ___ (move) to London three years ago.", context: "🦕 Подсказка: ago = машина времени", opts: ["has moved", "moved", "moves", "was moving"], correct: 1, tip: "AGO, LAST..., IN 19... = Past Simple (V2 / -ed)", tipId: 5 },
+  { q: "He enjoys ___ (play) the guitar.", context: "🎉 Подсказка: enjoy + ?", opts: ["play", "to play", "playing", "played"], correct: 2, tip: "ENJOY/STOP/FINISH/START + предлог = -ING", tipId: 6 },
+  { q: "If it ___ (rain) tomorrow, we will stay home.", context: "🚫 Подсказка: if + will = запрещено!", opts: ["will rain", "rains", "rained", "is raining"], correct: 1, tip: "После IF/WHEN/AS SOON AS только Present Simple!", tipId: 7 },
+  { q: "The teacher explained the lesson to ___ (we).", context: "✨ Подсказка: после предлога местоимения", opts: ["we", "us", "our", "ours"], correct: 1, tip: "После предлогов — объектный падеж (me, you, him, her, us, them)", tipId: 8 },
+  { q: "The farmer has three ___ (sheep) on his farm.", context: "🧬 Подсказка: не все существительные — мутанты!", opts: ["sheeps", "sheep", "sheepses", "sheepes"], correct: 1, tip: "Sheep, fish, deer — не изменяются во множественном числе!", tipId: 9 },
+  { q: "Today is her ___ (nine) birthday.", context: "🥇 Подсказка: the + числительное = порядковое", opts: ["nineth", "ninth", "nine", "nineths"], correct: 1, tip: "Nine ➔ ninth (убираем e перед -th)", tipId: 10 },
+  { q: "Look! The children ___ (play) in the garden now.", context: "📸 Подсказка: Look! + now = действие прямо сейчас", opts: ["play", "plays", "are playing", "played"], correct: 2, tip: "Look!/Listen!/now/at the moment = Present Continuous", tipId: 11 },
+  { q: "I wish I ___ (can) swim better.", context: "🌟 Подсказка: wish = сдвиг времени назад", opts: ["can", "could", "will be able to", "can't"], correct: 1, tip: "I wish + Past Simple. Can ➔ could", tipId: 12 },
+  { q: "We ___ (travel) to Sochi next summer.", context: "🔮 Подсказка: next summer = будущее", opts: ["travel", "traveled", "will travel", "travelling"], correct: 2, tip: "next + время = Future Simple (will + V1)", tipId: 13 },
+  { q: "I wish I ___ (be) taller.", context: "🌟 Подсказка: wish + to be = особая форма", opts: ["am", "was", "were", "will be"], correct: 2, tip: "I wish + were (для всех лиц!)", tipId: 12 },
+  { q: "Listen! Someone ___ (sing) upstairs.", context: "📸 Подсказка: Listen! = действие в момент речи", opts: ["sings", "is singing", "sang", "has sung"], correct: 1, tip: "Listen! = Present Continuous (am/is/are + V-ing)", tipId: 11 },
+  { q: "I think robots ___ (do) all the work in 2050.", context: "🔮 Подсказка: I think + будущее предсказание", opts: ["do", "did", "will do", "are doing"], correct: 2, tip: "I think/think/promise + will + V1 = Future Simple", tipId: 13 },
+  { q: "She ___ (not/watch) TV at the moment.", context: "📸 Подсказка: at the moment = сейчас", opts: ["doesn't watch", "isn't watching", "didn't watch", "wasn't watching"], correct: 1, tip: "at the moment = Present Continuous. Отрицание: isn't + V-ing", tipId: 11 },
+  { q: "I wish it ___ (not/rain) today.", context: "🌟 Подсказка: wish + отрицание в прошлом", opts: ["doesn't rain", "didn't rain", "won't rain", "not rains"], correct: 1, tip: "I wish + Past Simple. Отрицание: didn't + V1", tipId: 12 },
+  { q: "They ___ (not/come) to the party tomorrow.", context: "🔮 Подсказка: tomorrow + отрицание", opts: ["don't come", "didn't come", "won't come", "aren't coming"], correct: 2, tip: "tomorrow = Future Simple. Отрицание: won't + V1", tipId: 13 },
+  { q: "This is the ___ (bad) film I have ever seen.", context: "🏆 Подсказка: the + ...ever = ?", opts: ["worse", "baddest", "worst", "more bad"], correct: 2, tip: "THE + ...ever = превосходная степень. Bad ➔ worst", tipId: 2 },
+  { q: "English ___ (speak) all over the world.", context: "😴 Подсказка: язык не может говорить сам себя", opts: ["speaks", "is spoken", "is speak", "spoken"], correct: 1, tip: "Язык = неодушевлённый предмет = пассивный залог", tipId: 3 },
+  { q: "I have lived here ___ 2015.", context: "🔴 Подсказка: конкретная дата", opts: ["for", "since", "ago", "last"], correct: 1, tip: "SINCE + конкретная дата = Present Perfect", tipId: 4 },
+  { q: "She stopped ___ (talk) when the teacher entered.", context: "🎉 Подсказка: stop + ?", opts: ["talk", "to talk", "talking", "talked"], correct: 2, tip: "STOP + -ing (прекратить делать что-то)", tipId: 6 },
+  { q: "As soon as I ___ (arrive), I will call you.", context: "🚫 Подсказка: as soon as — как if/when", opts: ["will arrive", "arrive", "arrived", "arriving"], correct: 1, tip: "AS SOON AS = только Present Simple!", tipId: 7 },
+  { q: "At 8 PM yesterday I ___ (read) a book.", context: "⏰ Подсказка: конкретное время в прошлом", opts: ["read", "was reading", "am reading", "have read"], correct: 1, tip: "at 8 PM yesterday = Past Continuous (was/were + V-ing)", tipId: 14 },
+  { q: "She ___ (cook) dinner when I came home.", context: "⏰ Подсказка: длительное действие прерывается коротким", opts: ["cooked", "was cooking", "is cooking", "has cooked"], correct: 1, tip: "Past Continuous + when + Past Simple", tipId: 14 },
+  { q: "While they ___ (play) football, it started to rain.", context: "⏰ Подсказка: while = длительное действие", opts: ["played", "were playing", "are playing", "play"], correct: 1, tip: "While = Past Continuous (was/were + V-ing)", tipId: 14 },
+  { q: "What ___ you ___ (do) at that moment?", context: "⏰ Подсказка: вопрос в Past Continuous", opts: ["did ... do", "were ... doing", "are ... doing", "do ... do"], correct: 1, tip: "Вопрос в Past Continuous: was/were + подлежащее + V-ing", tipId: 14 }
+];
+
+const matchSets = [
+  {
+    title: "⚡ Исключения сравнительных и превосходных степеней",
+    left: ["good", "bad", "many/much", "far", "little"],
+    right: ["better", "worse", "more", "farther/further", "less"],
+    pairs: {"good":"better","bad":"worse","many/much":"more","far":"farther/further","little":"less"}
+  },
+  {
+    title: "🧬 Неправильные множественные числа",
+    left: ["child", "woman", "man", "foot", "mouse", "tooth", "leaf"],
+    right: ["children", "women", "men", "feet", "mice", "teeth", "leaves"],
+    pairs: {"child":"children","woman":"women","man":"men","foot":"feet","mouse":"mice","tooth":"teeth","leaf":"leaves"}
+  },
+  {
+    title: "🔴 Маркеры времени и времена",
+    left: ["since", "ago", "for", "last week", "so far", "tomorrow", "now", "at 8 PM yesterday"],
+    right: ["Present Perfect", "Past Simple", "Present Perfect", "Past Simple", "Present Perfect", "Future Simple", "Present Continuous", "Past Continuous"],
+    pairs: {"since":"Present Perfect","ago":"Past Simple","for":"Present Perfect","last week":"Past Simple","so far":"Present Perfect","tomorrow":"Future Simple","now":"Present Continuous","at 8 PM yesterday":"Past Continuous"}
+  },
+  {
+    title: "🎉 Глаголы + -ING",
+    left: ["enjoy", "stop", "finish", "start", "without", "about", "before"],
+    right: ["+ reading", "+ talking", "+ working", "+ running", "+ looking", "+ thinking", "+ going"],
+    pairs: {"enjoy":"+ reading","stop":"+ talking","finish":"+ working","start":"+ running","without":"+ looking","about":"+ thinking","before":"+ going"}
+  },
+  {
+    title: "🥇 Порядковые числительные",
+    left: ["one", "two", "three", "five", "twelve", "twenty"],
+    right: ["first", "second", "third", "fifth", "twelfth", "twentieth"],
+    pairs: {"one":"first","two":"second","three":"third","five":"fifth","twelve":"twelfth","twenty":"twentieth"}
+  },
+  {
+    title: "✨ Местоимения после предлогов",
+    left: ["for we", "about he", "to she", "with they", "between I"],
+    right: ["for us", "about him", "to her", "with them", "between me"],
+    pairs: {"for we":"for us","about he":"about him","to she":"to her","with they":"with them","between I":"between me"}
+  },
+  {
+    title: "🌟 I WISH — Сдвиг времён",
+    left: ["I wish I am rich", "I wish I can fly", "I wish she has time", "I wish it is warm", "I wish they know"],
+    right: ["I wish I were rich", "I wish I could fly", "I wish she had time", "I wish it were warm", "I wish they knew"],
+    pairs: {"I wish I am rich":"I wish I were rich","I wish I can fly":"I wish I could fly","I wish she has time":"I wish she had time","I wish it is warm":"I wish it were warm","I wish they know":"I wish they knew"}
+  },
+  {
+    title: "⏰ Past Continuous — When vs While",
+    left: ["I was reading ___ I heard a noise", "___ I was walking, it started to rain", "She was cooking ___ the phone rang", "___ they were playing, the sun was shining", "He was sleeping ___ I called"],
+    right: ["when", "While", "when", "While", "when"],
+    pairs: {"I was reading ___ I heard a noise":"when","___ I was walking, it started to rain":"While","She was cooking ___ the phone rang":"when","___ they were playing, the sun was shining":"While","He was sleeping ___ I called":"when"}
+  }
+];
+
+const fillData = [
+  {
+    title: "😴 Пассивный залог",
+    sentences: [
+      { text: "The cake ___ (bake) by my grandmother.", answer: "was baked", hint: "cake = неодушевлённый предмет" },
+      { text: "The window ___ (break) yesterday.", answer: "was broken", hint: "окно не может сломаться само" },
+      { text: "This book ___ (write) by a famous author.", answer: "was written", hint: "книга не пишет сама себя" },
+      { text: "English ___ (speak) in many countries.", answer: "is spoken", hint: "язык = пассив" }
+    ]
+  },
+  {
+    title: "🔴 Past Simple vs Present Perfect",
+    sentences: [
+      { text: "I ___ (live) here since 2010.", answer: "have lived", hint: "since = Present Perfect" },
+      { text: "She ___ (visit) Paris last summer.", answer: "visited", hint: "last summer = Past Simple" },
+      { text: "We ___ (not see) each other for ages.", answer: "haven't seen", hint: "for ages = Present Perfect" },
+      { text: "He ___ (move) to London two years ago.", answer: "moved", hint: "ago = Past Simple" }
+    ]
+  },
+  {
+    title: "⚡ Степени сравнения",
+    sentences: [
+      { text: "This is the ___ (important) decision of my life.", answer: "most important", hint: "the + длинное прилагательное" },
+      { text: "My brother is ___ (tall) than me.", answer: "taller", hint: "than = сравнительная" },
+      { text: "It was the ___ (bad) day ever.", answer: "worst", hint: "the + bad = исключение!" },
+      { text: "She is ___ (beautiful) than her sister.", answer: "more beautiful", hint: "длинное прилагательное + than" }
+    ]
+  },
+  {
+    title: "🎉 Gerund (-ING)",
+    sentences: [
+      { text: "I enjoy ___ (swim) in the sea.", answer: "swimming", hint: "enjoy + -ing" },
+      { text: "She finished ___ (write) the letter.", answer: "writing", hint: "finish + -ing" },
+      { text: "He left without ___ (say) goodbye.", answer: "saying", hint: "предлог without + -ing" },
+      { text: "They are thinking about ___ (move) to Spain.", answer: "moving", hint: "предлог about + -ing" }
+    ]
+  },
+  {
+    title: "🚫 If/When — NO WILL!",
+    sentences: [
+      { text: "If it ___ (snow), we will stay home.", answer: "snows", hint: "if + Present Simple (не will!)" },
+      { text: "When she ___ (arrive), call me.", answer: "arrives", hint: "when + Present Simple" },
+      { text: "I will go out as soon as I ___ (finish).", answer: "finish", hint: "as soon as + Present Simple" },
+      { text: "Before you ___ (leave), lock the door.", answer: "leave", hint: "before + Present Simple" }
+    ]
+  },
+  {
+    title: "📸 Present Continuous — Прямо сейчас!",
+    sentences: [
+      { text: "Look! She ___ (dance) on the stage.", answer: "is dancing", hint: "Look! = действие сейчас" },
+      { text: "They ___ (play) football at the moment.", answer: "are playing", hint: "at the moment = сейчас" },
+      { text: "Listen! The birds ___ (sing).", answer: "are singing", hint: "Listen! = слышишь прямо сейчас" },
+      { text: "I ___ (not/watch) TV right now.", answer: "am not watching", hint: "right now = отрицание Continuous" }
+    ]
+  },
+  {
+    title: "🌟 I WISH — Машина желаний",
+    sentences: [
+      { text: "I wish I ___ (be) taller.", answer: "were", hint: "wish + be ➔ were (для всех лиц!)" },
+      { text: "I wish she ___ (have) more friends.", answer: "had", hint: "wish + Past Simple (have ➔ had)" },
+      { text: "I wish we ___ (can) travel more.", answer: "could", hint: "wish + can ➔ could" },
+      { text: "I wish it ___ (not/rain) now.", answer: "didn't rain", hint: "wish + отрицание Past Simple" }
+    ]
+  },
+  {
+    title: "🔮 Future Simple — Кристалл будущего",
+    sentences: [
+      { text: "I think robots ___ (do) all the work in 2050.", answer: "will do", hint: "I think + будущее предсказание" },
+      { text: "We ___ (not/be) late tomorrow.", answer: "won't be", hint: "tomorrow + отрицание" },
+      { text: "She ___ (be) 18 next month.", answer: "will be", hint: "next month = Future Simple" },
+      { text: "I promise I ___ (call) you tonight.", answer: "will call", hint: "promise + will" }
+    ]
+  },
+  {
+    title: "⏰ Past Continuous — Машина времени в прошлом",
+    sentences: [
+      { text: "At 9 PM yesterday I ___ (watch) TV.", answer: "was watching", hint: "at 9 PM yesterday = Past Continuous" },
+      { text: "She ___ (cook) when I arrived.", answer: "was cooking", hint: "was cooking WHEN I arrived (длительное + when + короткое)" },
+      { text: "While they ___ (play), it started to rain.", answer: "were playing", hint: "While = Past Continuous" },
+      { text: "What ___ you ___ (do) at that moment? (you / do)", answer: "were doing", hint: "Вопрос: were + подлежащее + V-ing" }
+    ]
+  }
+];
+
+const speedData = [
+  { q: "Tom is ___ than Mike. (tall)", a: "taller", tipId: 1 },
+  { q: "The ___ mountain in the world. (high)", a: "highest", tipId: 2 },
+  { q: "The letter was ___ yesterday. (send)", a: "sent", tipId: 3 },
+  { q: "I have ___ her since Monday. (not see)", a: "not seen", tipId: 4 },
+  { q: "She ___ to Moscow last year. (go)", a: "went", tipId: 5 },
+  { q: "He enjoys ___ football. (play)", a: "playing", tipId: 6 },
+  { q: "If it ___ tomorrow, we stay. (rain)", a: "rains", tipId: 7 },
+  { q: "The gift is for ___ . (they)", a: "them", tipId: 8 },
+  { q: "Three ___ are playing. (child)", a: "children", tipId: 9 },
+  { q: "Today is her ___ birthday. (nine)", a: "ninth", tipId: 10 },
+  { q: "Look! The cat ___ ! (run)", a: "is running", tipId: 11 },
+  { q: "I wish I ___ taller. (be)", a: "were", tipId: 12 },
+  { q: "We ___ travel tomorrow. (will)", a: "will", tipId: 13 },
+  { q: "She ___ TV right now. (not watch)", a: "isn't watching", tipId: 11 },
+  { q: "I wish I ___ fly. (can)", a: "could", tipId: 12 },
+  { q: "They ___ arrive soon. (will)", a: "will", tipId: 13 },
+  { q: "Listen! Someone ___ ! (sing)", a: "is singing", tipId: 11 },
+  { q: "I promise I ___ help. (will)", a: "will", tipId: 13 },
+  { q: "I wish it ___ warmer. (be)", a: "were", tipId: 12 },
+  { q: "This book ___ written by Tolstoy. (be)", a: "was", tipId: 3 },
+  { q: "She stopped ___ . (talk)", a: "talking", tipId: 6 },
+  { q: "When he ___ , we start. (come)", a: "comes", tipId: 7 },
+  { q: "Two ___ are here. (man)", a: "men", tipId: 9 },
+  { q: "At 8 PM I ___ reading. (be)", a: "was", tipId: 14 },
+  { q: "While she ___ , the phone rang. (cook)", a: "was cooking", tipId: 14 },
+  { q: "They ___ playing when it rained. (be)", a: "were", tipId: 14 }
+];
+
+let totalScore = 0;
+let questionsAnswered = 0;
+let currentQuizIndex = 0;
+let currentQuizScore = 0;
+let currentMatchSet = 0;
+let matchSelectedLeft = null;
+let matchSelectedRight = null;
+let matchCorrect = 0;
+let matchTotal = 0;
+let currentFillSet = 0;
+let speedIndex = 0;
+let speedScore = 0;
+let speedTimer = null;
+let speedTimeLeft = 60;
+let speedStarted = false;
+
+function init() {
+  createParticles();
+  renderTips();
+  renderQuiz();
+  renderMatching();
+  renderFillBlank();
+  renderSpeedRun();
+  updateScore();
+}
+
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#FF6B9D','#C44DFF','#4DA6FF','#4DFF88','#FFD93D','#FF8C42'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 20 + 8;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+}
+
+function showSection(name, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  else document.querySelector(`.nav-tab[onclick*="${name}"]`)?.classList.add('active');
+  if (name === 'speed') resetSpeedRun();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function addScore(points) {
+  totalScore += points;
+  questionsAnswered++;
+  updateScore();
+  if (questionsAnswered % 5 === 0 && questionsAnswered > 0) showConfetti();
+}
+
+function updateScore() {
+  document.getElementById('totalScore').textContent = totalScore;
+  const pct = Math.min(100, (questionsAnswered / 70) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  let level = 'Новичок';
+  if (totalScore >= 350) level = '🌟 Мастер ОГЭ!';
+  else if (totalScore >= 250) level = '🔥 Эксперт';
+  else if (totalScore >= 150) level = '💪 Продвинутый';
+  else if (totalScore >= 80) level = '📈 Средний';
+  else if (totalScore >= 30) level = '🌱 Начинающий';
+  document.getElementById('levelText').textContent = level;
+}
+
+function renderTips() {
+  const grid = document.getElementById('tipsGrid');
+  grid.innerHTML = tipsData.map(tip => `
+    <div class="tip-card" id="tip-${tip.id}" onclick="toggleTip(${tip.id})">
+      <div class="tip-header">
+        <div class="tip-number" style="background:${tip.gradient}">${tip.num}</div>
+        <div class="tip-title-area">
+          <div class="tip-title">${tip.title}</div>
+          <div class="tip-subtitle">${tip.subtitle}</div>
+        </div>
+        <div class="tip-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+      <img class="tip-image" src="${tip.img}" alt="${tip.title}" loading="lazy">
+      <div class="tip-body">
+        <div class="tip-rule">
+          <h4>📖 Правило</h4>
+          <p>${tip.rule}</p>
+        </div>
+        <div class="tip-examples">
+          <h4>✏️ Примеры</h4>
+          ${tip.examples.map(ex => `
+            <div class="example-item">
+              <span class="example-wrong">${ex.wrong}</span>
+              <span class="example-arrow">➜</span>
+              <span class="example-right">${ex.right}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="tip-mini-quiz">
+          <h4>⚡ Мини-квиз</h4>
+          <p style="font-size:1.05rem;font-weight:700;margin-bottom:12px;">${tip.miniQuiz.q}</p>
+          <div class="quiz-options" id="tip-quiz-${tip.id}">
+            ${tip.miniQuiz.opts.map((opt, i) => `
+              <button class="quiz-opt" onclick="event.stopPropagation();checkTipQuiz(${tip.id},${i},${tip.miniQuiz.correct})">${opt}</button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTip(id) {
+  const card = document.getElementById('tip-' + id);
+  card.classList.toggle('expanded');
+}
+
+function checkTipQuiz(tipId, selected, correct) {
+  const container = document.getElementById('tip-quiz-' + tipId);
+  const buttons = container.querySelectorAll('.quiz-opt');
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === selected && i !== correct) btn.classList.add('wrong');
+  });
+  if (selected === correct) addScore(5);
+}
+
+function renderQuiz() {
+  currentQuizIndex = 0;
+  currentQuizScore = 0;
+  showQuizQuestion();
+}
+
+function showQuizQuestion() {
+  const container = document.getElementById('quizContainer');
+  if (currentQuizIndex >= quizData.length) { showQuizResult(); return; }
+  const q = quizData[currentQuizIndex];
+  const letters = ['A', 'B', 'C', 'D'];
+  container.innerHTML = `
+    <div class="quiz-question-card fade-in">
+      <div class="quiz-q-number">Вопрос ${currentQuizIndex + 1} из ${quizData.length}</div>
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-q-context">${q.context}</div>
+      <div class="quiz-choices">
+        ${q.opts.map((opt, i) => `
+          <button class="quiz-choice" onclick="answerQuiz(${i}, ${q.correct})" id="qc-${i}">
+            <span class="choice-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="quiz-explanation" id="quizExp"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="quiz-nav-btn btn-next" id="nextBtn" onclick="nextQuiz()" style="display:none;">Следующий вопрос →</button>
+    </div>
+  `;
+}
+
+function answerQuiz(selected, correct) {
+  const choices = document.querySelectorAll('.quiz-choice');
+  const exp = document.getElementById('quizExp');
+  choices.forEach((ch, i) => {
+    ch.disabled = true;
+    ch.style.pointerEvents = 'none';
+    if (i === correct) ch.classList.add('correct');
+    if (i === selected && i !== correct) ch.classList.add('wrong');
+  });
+  if (selected === correct) {
+    currentQuizScore++;
+    addScore(10);
+    exp.className = 'quiz-explanation show exp-correct';
+    exp.innerHTML = '✅ <b>Правильно!</b> ' + quizData[currentQuizIndex].tip;
+  } else {
+    exp.className = 'quiz-explanation show exp-wrong';
+    exp.innerHTML = '❌ <b>Неверно.</b> ' + quizData[currentQuizIndex].tip;
+  }
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function nextQuiz() {
+  currentQuizIndex++;
+  showQuizQuestion();
+}
+
+function showQuizResult() {
+  const container = document.getElementById('quizContainer');
+  const pct = Math.round((currentQuizScore / quizData.length) * 100);
+  let emoji = '🎉', msg = 'Отличная работа!';
+  if (pct < 50) { emoji = '💪'; msg = 'Попробуй ещё раз!'; }
+  else if (pct < 80) { emoji = '👏'; msg = 'Хороший результат!'; }
+  else { emoji = '🏆'; msg = 'Превосходно!'; }
+  container.innerHTML = `
+    <div class="quiz-result fade-in">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-title">Тест завершён!</div>
+      <div class="result-score">${currentQuizScore} / ${quizData.length}</div>
+      <div class="result-msg">${msg} (${pct}%)</div>
+      <div style="margin-top:24px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="quiz-nav-btn btn-restart" onclick="renderQuiz()">🔄 Пройти заново</button>
+        <button class="quiz-nav-btn btn-next" onclick="showSection('matching', document.querySelectorAll('.nav-tab')[2])">🧩 К парам</button>
+      </div>
+    </div>
+  `;
+  if (pct >= 80) showConfetti();
+}
+
+function renderMatching() {
+  const container = document.getElementById('matchContainer');
+  const set = matchSets[currentMatchSet];
+  matchSelectedLeft = null;
+  matchSelectedRight = null;
+  matchCorrect = 0;
+  matchTotal = set.left.length;
+  const shuffledLeft = [...set.left].sort(() => Math.random() - 0.5);
+  const shuffledRight = [...set.right].sort(() => Math.random() - 0.5);
+  container.innerHTML = `
+    <div class="match-instruction fade-in">
+      <h2 style="font-size:1.8rem;font-weight:900;margin-bottom:8px;">🧩 ${set.title}</h2>
+      <p>Нажми на элемент слева, затем на соответствующий справа</p>
+      <div style="margin-top:16px;"><span class="achievement-badge" id="matchBadge">✅ 0 / ${set.left.length}</span></div>
+    </div>
+    <div class="match-area">
+      <div class="match-column">
+        <div class="match-label">📝 Левая колонка</div>
+        ${shuffledLeft.map(item => `<div class="match-item match-left" data-value="${item}" onclick="selectMatchLeft(this,'${item.replace(/'/g, "\\'")}')">${item}</div>`).join('')}
+      </div>
+      <div class="match-column">
+        <div class="match-label">📝 Правая колонка</div>
+        ${shuffledRight.map(item => `<div class="match-item match-right" data-value="${item}" onclick="selectMatchRight(this,'${item.replace(/'/g, "\\'")}')">${item}</div>`).join('')}
+      </div>
+    </div>
+    <div class="match-score-area" style="margin-top:24px;">
+      <button class="quiz-nav-btn btn-next" onclick="nextMatchSet()" style="display:none;" id="matchNextBtn">Следующее задание →</button>
+    </div>
+  `;
+}
+
+function selectMatchLeft(el, value) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-left').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  matchSelectedLeft = { el, value };
+  checkMatch();
+}
+
+function selectMatchRight(el, value) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-right').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  matchSelectedRight = { el, value };
+  checkMatch();
+}
+
+function checkMatch() {
+  if (!matchSelectedLeft || !matchSelectedRight) return;
+  const set = matchSets[currentMatchSet];
+  const isCorrect = set.pairs[matchSelectedLeft.value] === matchSelectedRight.value;
+  if (isCorrect) {
+    matchSelectedLeft.el.classList.remove('selected');
+    matchSelectedRight.el.classList.remove('selected');
+    matchSelectedLeft.el.classList.add('matched');
+    matchSelectedRight.el.classList.add('matched');
+    matchCorrect++;
+    addScore(5);
+    document.getElementById('matchBadge').textContent = `✅ ${matchCorrect} / ${matchTotal}`;
+    if (matchCorrect === matchTotal) {
+      document.getElementById('matchNextBtn').style.display = 'inline-block';
+      showConfetti();
+    }
+  } else {
+    matchSelectedLeft.el.classList.add('wrong-flash');
+    matchSelectedRight.el.classList.add('wrong-flash');
+    setTimeout(() => {
+      matchSelectedLeft.el.classList.remove('wrong-flash', 'selected');
+      matchSelectedRight.el.classList.remove('wrong-flash', 'selected');
+    }, 600);
+  }
+  matchSelectedLeft = null;
+  matchSelectedRight = null;
+}
+
+function nextMatchSet() {
+  currentMatchSet = (currentMatchSet + 1) % matchSets.length;
+  renderMatching();
+}
+
+function renderFillBlank() {
+  const container = document.getElementById('fillContainer');
+  const set = fillData[currentFillSet];
+  container.innerHTML = `
+    <div class="fill-card fade-in">
+      <h2 style="font-size:1.6rem;font-weight:900;margin-bottom:24px;text-align:center;">${set.title}</h2>
+      ${set.sentences.map((s, i) => `
+        <div style="margin-bottom:24px;padding:20px;background:#f8f4ff;border-radius:16px;" id="fill-item-${i}">
+          <div class="fill-sentence">${s.text.replace('___', `<input class="fill-input" id="fill-input-${i}" placeholder="..." autocomplete="off">`)}</div>
+          <div class="fill-hint">💡 ${s.hint}</div>
+        </div>
+      `).join('')}
+      <div style="text-align:center;">
+        <button class="fill-check-btn" onclick="checkFillBlanks()">✅ Проверить ответы</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="quiz-nav-btn btn-next" onclick="nextFillSet()">Следующее задание →</button>
+    </div>
+  `;
+  setTimeout(() => { const firstInput = document.getElementById('fill-input-0'); if (firstInput) firstInput.focus(); }, 100);
+}
+
+function checkFillBlanks() {
+  const set = fillData[currentFillSet];
+  let correctCount = 0;
+  set.sentences.forEach((s, i) => {
+    const input = document.getElementById('fill-input-' + i);
+    const item = document.getElementById('fill-item-' + i);
+    const userAnswer = input.value.trim().toLowerCase();
+    const correctAnswer = s.answer.toLowerCase();
+    input.disabled = true;
+    if (userAnswer === correctAnswer || (correctAnswer.includes(userAnswer) && userAnswer.length > 2)) {
+      input.classList.add('correct');
+      input.style.borderColor = '#4DFF88';
+      input.style.background = '#e6ffe6';
+      correctCount++;
+      addScore(10);
+    } else {
+      input.classList.add('wrong');
+      input.style.borderColor = '#FF4D6A';
+      input.style.background = '#ffe6e6';
+      const errDiv = document.createElement('div');
+      errDiv.style.cssText = 'margin-top:8px;color:#FF4D6A;font-weight:800;font-size:1rem;';
+      errDiv.innerHTML = `❌ Правильный ответ: <b>${s.answer}</b>`;
+      item.appendChild(errDiv);
+    }
+  });
+  if (correctCount === set.sentences.length) showConfetti();
+}
+
+function nextFillSet() {
+  currentFillSet = (currentFillSet + 1) % fillData.length;
+  renderFillBlank();
+}
+
+function renderSpeedRun() {
+  const container = document.getElementById('speedContainer');
+  container.innerHTML = `
+    <div class="quiz-question-card fade-in" style="text-align:center;">
+      <div style="font-size:4rem;margin-bottom:16px;">⚡</div>
+      <h2 style="font-size:2rem;font-weight:900;margin-bottom:12px;">Спидран — Грамматика ОГЭ</h2>
+      <p style="font-size:1.2rem;font-weight:600;color:#666;margin-bottom:24px;">Ответь на ${speedData.length} вопросов за 60 секунд!</p>
+      <div id="speedStartArea">
+        <button class="quiz-nav-btn btn-next" onclick="startSpeedRun()" style="font-size:1.3rem;padding:18px 48px;">🚀 Начать спидран!</button>
+      </div>
+      <div id="speedGameArea" style="display:none;"></div>
+    </div>
+  `;
+}
+
+function startSpeedRun() {
+  speedIndex = 0; speedScore = 0; speedTimeLeft = 60; speedStarted = true;
+  document.getElementById('speedStartArea').style.display = 'none';
+  document.getElementById('speedGameArea').style.display = 'block';
+  showSpeedQuestion();
+  speedTimer = setInterval(() => {
+    speedTimeLeft--;
+    updateSpeedTimer();
+    if (speedTimeLeft <= 0) endSpeedRun();
+  }, 1000);
+}
+
+function updateSpeedTimer() {
+  const timerEl = document.getElementById('speedTimer');
+  if (timerEl) {
+    timerEl.textContent = speedTimeLeft + 's';
+    if (speedTimeLeft <= 10) timerEl.style.color = '#FF4D6A';
+  }
+  const progressEl = document.getElementById('speedProgress');
+  if (progressEl) progressEl.textContent = `${speedIndex + 1} / ${speedData.length}`;
+}
+
+function showSpeedQuestion() {
+  if (speedIndex >= speedData.length) { endSpeedRun(); return; }
+  const q = speedData[speedIndex];
+  const area = document.getElementById('speedGameArea');
+  area.innerHTML = `
+    <div class="fade-in">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <div class="timer-display" id="speedTimer">${speedTimeLeft}s</div>
+        <div style="font-size:1.2rem;font-weight:800;color:var(--purple);" id="speedProgress">${speedIndex + 1} / ${speedData.length}</div>
+        <div style="font-size:1.2rem;font-weight:800;color:var(--green);">⭐ ${speedScore}</div>
+      </div>
+      <div style="width:100%;height:8px;background:#eee;border-radius:4px;margin-bottom:24px;overflow:hidden;">
+        <div style="height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:4px;transition:width 0.3s;width:${((speedIndex) / speedData.length) * 100}%"></div>
+      </div>
+      <div class="quiz-q-text" style="font-size:1.6rem;text-align:center;margin-bottom:24px;">${q.q}</div>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <input class="fill-input" id="speedInput" placeholder="Введи ответ..." autocomplete="off" style="width:250px;font-size:1.4rem;" onkeydown="if(event.key==='Enter')checkSpeedAnswer()">
+        <button class="quiz-nav-btn btn-next" onclick="checkSpeedAnswer()" style="font-size:1.1rem;">→</button>
+      </div>
+      <div id="speedFeedback" style="margin-top:16px;min-height:40px;"></div>
+    </div>
+  `;
+  setTimeout(() => { const input = document.getElementById('speedInput'); if (input) input.focus(); }, 100);
+}
+
+function checkSpeedAnswer() {
+  const input = document.getElementById('speedInput');
+  const feedback = document.getElementById('speedFeedback');
+  if (!input) return;
+  const userAnswer = input.value.trim().toLowerCase();
+  const correctAnswer = speedData[speedIndex].a.toLowerCase();
+  input.disabled = true;
+  if (userAnswer === correctAnswer) {
+    speedScore++;
+    addScore(15);
+    feedback.innerHTML = `<span style="font-size:1.3rem;font-weight:800;color:#2D8B4E;">✅ Верно!</span>`;
+  } else {
+    feedback.innerHTML = `<span style="font-size:1.3rem;font-weight:800;color:#FF4D6A;">❌ Правильно: <b>${speedData[speedIndex].a}</b></span>`;
+  }
+  setTimeout(() => { speedIndex++; showSpeedQuestion(); }, 1200);
+}
+
+function endSpeedRun() {
+  clearInterval(speedTimer);
+  speedStarted = false;
+  const area = document.getElementById('speedGameArea');
+  const pct = Math.round((speedScore / speedData.length) * 100);
+  let emoji = '🎉', msg = 'Невероятно!';
+  if (pct < 40) { emoji = '💪'; msg = 'Попробуй ещё раз!'; }
+  else if (pct < 70) { emoji = '👏'; msg = 'Хорошо!'; }
+  else if (pct < 90) { emoji = '🔥'; msg = 'Отлично!'; }
+  else { emoji = '🏆'; msg = 'ЛЕГЕНДА!'; }
+  area.innerHTML = `
+    <div class="fade-in" style="text-align:center;">
+      <div style="font-size:5rem;margin-bottom:16px;">${emoji}</div>
+      <h2 style="font-size:2rem;font-weight:900;margin-bottom:8px;">Спидран завершён!</h2>
+      <div style="font-size:3rem;font-weight:900;color:var(--purple);margin:16px 0;">${speedScore} / ${speedData.length}</div>
+      <p style="font-size:1.2rem;font-weight:600;color:#666;">${msg} (${pct}%)</p>
+      <div style="margin-top:24px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="quiz-nav-btn btn-restart" onclick="resetSpeedRun()">🔄 Ещё раз</button>
+        <button class="quiz-nav-btn btn-next" onclick="showSection('quiz', document.querySelectorAll('.nav-tab')[1])">📝 К тесту</button>
+      </div>
+    </div>
+  `;
+  if (pct >= 70) showConfetti();
+}
+
+function resetSpeedRun() {
+  clearInterval(speedTimer);
+  speedStarted = false;
+  renderSpeedRun();
+}
+
+function showConfetti() {
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  const colors = ['#FF6B9D','#C44DFF','#4DA6FF','#4DFF88','#FFD93D','#FF8C42','#FF4D6A','#6BC5FF'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    const shapes = ['50%', '0%', '3px'];
+    piece.style.borderRadius = shapes[Math.floor(Math.random() * shapes.length)];
+    piece.style.width = (Math.random() * 10 + 6) + 'px';
+    piece.style.height = (Math.random() * 10 + 6) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+init();
+</script>
+</body>
+</html>
+
